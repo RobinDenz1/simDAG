@@ -596,6 +596,10 @@ check_inputs_sim_discrete_time <- function(n_sim, dag, t0_sort_dag,
            " or a vector of type numeric.", call.=FALSE)
     }
   }
+  if (save_states=="at_t" & is.null(save_states_at)) {
+    stop("'save_states_at_t' must be specified if save_states='at_t'.",
+         call.=FALSE)
+  }
   stopifnot("'verbose' must be logical." = is.logical(verbose))
 
   # check content of t0_data
@@ -684,12 +688,13 @@ check_inputs_node_time_to_event <- function(data, parents, sim_time, name,
   stopifnot("'prob_fun' must be a function, a single number or NULL." =
               is.null(prob_fun) || is.function(prob_fun) ||
               (is.numeric(prob_fun) & length(prob_fun)==1))
-  stopifnot("'event_duration' must be a single integer > 0." =
+  stopifnot("'event_duration' must be a single integer >= 1." =
               (length(event_duration) == 1 && is.numeric(event_duration) &&
-                event_duration > 0))
-  stopifnot("'immunity_duration' must be a single integer." =
+                event_duration >= 1 && round(event_duration)==event_duration))
+  stopifnot("'immunity_duration' must be a single integer >= event_duration." =
               (length(immunity_duration) == 1 &&
-                 is.numeric(immunity_duration)))
+                 is.numeric(immunity_duration) &&
+                 immunity_duration >= event_duration))
   stopifnot("'save_past_events' must be either TRUE or FALSE." =
               (length(save_past_events) == 1 && is.logical(save_past_events)))
 

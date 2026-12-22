@@ -50,8 +50,8 @@ node_competing_events <- function(data, parents, sim_time, name,
 
   # rows where the probability should be zero
   ids_0 <- ids[!is.na(data[[name_time]]) &
-               (days_since_event < immunity_duration) &
-               !days_since_event < event_duration[event_chr]]
+                 (days_since_event < immunity_duration) &
+                 !(days_since_event < event_duration[event_chr])]
 
   # set to past event if ongoing
   event[ids_1] <- data[[name_event]][ids_1]

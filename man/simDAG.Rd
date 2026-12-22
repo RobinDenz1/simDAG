@@ -22,7 +22,7 @@ All of the above mentioned features may also be combined with networks-based sim
 
 \strong{\emph{What does a typical workflow using this package look like?}}
 
-Users should start by defining a \code{DAG} object using the \code{\link{empty_dag}} and \code{\link{node}} functions. This \code{DAG} can then be passed to one of the two simulation functions included in this package. More information on how to do this can be found in the respective documentation pages and the three vignettes of this package.
+Users should start by defining a \code{DAG} object using the \code{\link{empty_dag}} and \code{\link{node}} functions. This \code{DAG} can then be passed to one of the simulation functions included in this package. More information on how to do this can be found in the respective documentation pages and the multiple vignettes of this package.
 
 \strong{\emph{When should I use \code{sim_from_dag} and when \code{sim_discrete_time}?}}
 

@@ -146,7 +146,7 @@ In this DGP, each individual is randomly assigned to one of 50 Clinics with equa
 
 In all previous examples, the variable of interest was a treatment that was randomly assigned and did not depend on other variables (excluding the `Clinic` for the cluster randomization example). In observational studies, the variable of interest is usually not randomly assigned. Below are some examples for generating such observational study data.
 
-## Crossectional Data
+## Cross-Sectional Data
 
 In the following example, the treatment probability is dependent on both a categorical and a continuous variable, which both also cause the outcome:
 

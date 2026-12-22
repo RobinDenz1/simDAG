@@ -32,7 +32,7 @@ Whether to check if the user input is correct or not. Can be turned off by setti
   }
 }
 \details{
-This function relies on \code{data.table} syntax to make the data transformation as RAM efficient and fast as possible.
+This function relies on \code{data.table} syntax to make the data transformation as RAM efficient and fast as possible. Please note that it is assumed that each individual is observed for the same amount of time.
 }
 \value{
 Returns a \code{data.table} containing the columns \code{.id} (the unique person identifier), \code{.time} (an integer variable encoding the time) and all other variables included in the input \code{data} in the long format.

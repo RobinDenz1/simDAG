@@ -68,3 +68,13 @@ test_that("with data.frame like object in x", {
   expect_equal(ncol(data), 5)
   expect_equal(colnames(data), c("A", "A", "B", "C", "Y"))
 })
+
+test_that("using a single value works", {
+
+  set.seed(123444)
+  out1 <- rsample(n=10000, x="a", replace=TRUE)
+  out2 <- rsample(n=10000, x=5, replace=TRUE)
+
+  expect_true(all(out1=="a"))
+  expect_true(all(out2==5))
+})

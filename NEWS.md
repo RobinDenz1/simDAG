@@ -1,9 +1,15 @@
 
-# simDAG 1.1.1 (developmental version)
+# simDAG 1.1.1
 
 Bug Fixes
 
 * Fixed a bug in the numeric baseline hazard integration done when supplying a custom function to the `surv_dist` argument in `node_cox()`. The increment calculation for the trapezoid rule was incorrect, leading to overestimated cumulative hazards when the `basehaz_grid` step size was lower than 1.
+* Fixed a bug in `node_competing_events()` which sometimes resulted in wrong event durations.
+* Fixed an edge case bug that appeared when using `rsample()` and a single number for `x`, in which case the single number was not repeated `n` times. Instead, the default behaviour of `sample()` then sampled from `1:5`.
+
+Documentation
+
+* Fixed a few spelling and grammar mistakes across vignettes and documentation.
 
 # simDAG 1.1.0
 

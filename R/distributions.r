@@ -80,7 +80,8 @@ rsample <- function(n, x, replace=FALSE, prob=NULL) {
     ind <- sample.int(n=nrow(x), size=n, replace=replace, prob=prob)
     out <- x[ind, ]
   } else {
-    out <- sample(x=x, size=n, replace=replace, prob=prob)
+    ind <- sample.int(n=length(x), size=n, replace=replace, prob=prob)
+    out <- x[ind]
   }
 
   return(out)
